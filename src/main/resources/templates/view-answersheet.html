@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Answer Sheet</title>
+    <style>
+        body {
+            background-image: url('https://images3.alphacoders.com/104/1044851.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .question-block {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background-color: #fcfcfc;
+        }
+        .correct {
+            color: green;
+            font-weight: bold;
+        }
+        .wrong {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Exam Title: <span th:text="${answerSheet.examTitle}"></span></h2>
+    <p>Score: <span th:text="${answerSheet.score}"></span> / <span th:text="${answerSheet.totalMarks}"></span></p>
+
+    <div th:if="${#lists.isEmpty(answerSheet.questions)}">
+        <p>No answers submitted or questions found.</p>
+    </div>
+
+    <div th:each="q, iterStat : ${answerSheet.questions}" class="question-block">
+        <h4 th:text="|Q${iterStat.index + 1}: ${q.content}|"></h4>
+
+        <ul>
+            <li>A) <span th:tt="${q.selectedOption}"ext="${q.optionA}"></span></li>
+            <li>B) <span th:text="${q.optionB}"></span></li>
+            <li>C) <span th:text="${q.optionC}"></span></li>
+            <li>D) <span th:text="${q.optionD}"></span></li>
+        </ul>
+
+        <p>
+            Correct Answer:
+            <strong th:text="${q.correctAnswer}" class="correct"></strong>
+        </p>
+        <p>
+            Selected Option:
+            <span th:tex
+                  th:class="${q.selectedOption == q.correctAnswer} ? 'correct' : 'wrong'">
+            </span>
+        </p>
+    </div>
+</div>
+</body>
+</html>

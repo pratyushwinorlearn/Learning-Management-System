@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body style="background-image:url('https://c4.wallpaperflare.com/wallpaper/544/238/524/valorant-phoenix-valorant-digital-art-artwork-digital-hd-wallpaper-preview.jpg'); background-size:cover; background-repeat:no-repeat; background-position:center;">
+
+<div class="container mt-5" style="max-width: 500px;">
+  <div class="card shadow">
+    <div class="card-body">
+      <h2 class="card-title text-center mb-4">🎓 Student Login</h2>
+
+      <!-- ✅ Login Form -->
+      <form action="/login" method="post">
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" name="username" class="form-control" placeholder="Enter your email" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+      </form>
+
+      <!-- ✅ Result Messages -->
+      <p id="result" class="text-center mt-3 fw-bold"></p>
+
+      <hr>
+
+      <p class="text-center mb-1">
+        New Student? <a href="/register">Register Here</a>
+      </p>
+      <p class="text-center">
+        Are you an Admin? <a href="/admin-login">Click here</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ JS for URL-based feedback -->
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const result = document.getElementById("result");
+
+  if (params.has("error")) {
+    result.innerText = "❌ Invalid email or password.";
+    result.classList.add("text-danger");
+  }
+
+  if (params.has("logout")) {
+    result.innerText = "✅ You have been logged out successfully.";
+    result.classList.add("text-success");
+  }
+
+  if (params.has("registered")) {
+    result.innerText = "✅ Registration successful. Please log in.";
+    result.classList.add("text-success");
+  }
+</script>
+<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+  intent="WELCOME"
+  chat-title="Bot"
+  agent-id="cc35b73c-cf02-4f91-9591-1abb2726e1da"
+  language-code="en"
+></df-messenger>
+</body>
+</html>
